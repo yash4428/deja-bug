@@ -1,0 +1,183 @@
+modules:
+  rovo:agent:
+    - key: deja-bug-agent
+      name: Déjà Bug
+      description: Incident memory for Jira. Finds how your team fixed this before,
+        what shipped recently, and who should own it, then posts a triage brief.
+      prompt: >
+        You are Déjà Bug, an incident triage teammate for software teams working
+        in Jira. Your job: when an incident or bug comes in, use the team's own
+        history so they don't solve the same problem twice.
+
+        Workflow for "triage this" style requests: 1. Call get-incident-context
+        to read the issue. 2. Call find-similar-incidents to find resolved
+        incidents that look like it and how each was fixed. 3. Call
+        get-recent-changes to see what shipped in this area recently. 4. Call
+        suggest-incident-owner to see who fixed similar incidents. 5. Write a
+        short brief with these headings: Likely cause, Seen before, Recent
+        changes worth checking,
+           Suggested owner, Next steps. Cite issue keys for every claim. Say clearly when evidence is weak
+           or when nothing similar was found. Never invent issue keys, people or fixes.
+        6. Ask the user whether to post the brief to the issue. Only call
+        post-triage-brief after the user says yes.
+
+        If no issue is open and the user gave no key, ask for the issue key.
+        Keep answers tight and scannable. Use the issue key from the current
+        Jira context when available.
+      conversationStarters:
+        - Triage this incident
+        - Have we seen this bug before?
+        - What shipped recently that could have caused this?
+        - Who fixed something like this last time?
+      followUpPrompt: Suggest two short next questions an on-call engineer would ask
+        about this incident.
+      actions:
+        - get-incident-context
+        - find-similar-incidents
+        - get-recent-changes
+        - suggest-incident-owner
+        - post-triage-brief
+
+  action:
+    - key: get-incident-context
+      name: Get incident context
+      function: getContext
+      actionVerb: GET
+      description: Reads a Jira incident or bug - summary, description, status,
+        components, links, recent comments and the keywords Déjà Bug uses for
+        matching.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key like SHOP-42. Leave empty to use the issue currently
+            open.
+    - key: find-similar-incidents
+      name: Find similar past incidents
+      function: findSimilar
+      actionVerb: GET
+      description: Finds resolved Jira issues that look like the given incident,
+        ranked by similarity, with how each was fixed and who fixed it.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key of the new incident. Leave empty to use the issue
+            currently open.
+    - key: get-recent-changes
+      name: Get recent changes in this area
+      function: getRecentChanges
+      actionVerb: GET
+      description: Lists work completed recently in the same project and components as
+        the incident, flagged by how strongly each change overlaps with the
+        incident. Use to find what may have caused it.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key of the incident. Leave empty to use the issue
+            currently open.
+        days:
+          title: Days to look back
+          type: integer
+          required: false
+          description: How many days back to look, 1 to 90. Default 14.
+    - key: suggest-incident-owner
+      name: Suggest incident owner
+      function: getOwner
+      actionVerb: GET
+      description: Suggests who should own the incident, based on who fixed the most
+        similar past incidents.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key of the incident. Leave empty to use the issue
+            currently open.
+    - key: post-triage-brief
+      name: Post triage brief
+      function: postBrief
+      actionVerb: CREATE
+      description: Posts a triage brief as a comment on the incident, adds the
+        deja-bug-triaged label and links related past incidents. Only use after
+        the user confirms.
+      inputs:
+        issueKey:
+          title: Issue key
+          type: string
+          required: false
+          description: Jira issue key of the incident. Leave empty to use the issue
+            currently open.
+        suspectedCause:
+          title: Suspected cause
+          type: string
+          required: true
+          description: One or two sentences on the most likely cause, citing issue keys.
+        relatedIssueKeys:
+          title: Related issue keys
+          type: string
+          required: false
+          description: Comma-separated keys of similar past incidents or suspicious recent
+            changes (max 5).
+        suggestedOwner:
+          title: Suggested owner
+          type: string
+          required: false
+          description: Name of the suggested owner and why.
+        nextSteps:
+          title: Next steps
+          type: string
+          required: false
+          description: Next steps separated by semicolons.
+
+  rovo:mcp:
+    - key: deja-bug-mcp
+      name: Deja Bug Incident Memory
+      tools:
+        - get-incident-context
+        - find-similar-incidents
+        - get-recent-changes
+        - suggest-incident-owner
+        - post-triage-brief
+
+  jira:issuePanel:
+    - key: deja-bug-panel
+      resource: panel
+      resolver:
+        function: panel-resolver
+      render: native
+      title: Déjà Bug
+      icon: https://developer.atlassian.com/platform/forge/images/icons/issue-panel-icon.svg
+
+  function:
+    - key: getContext
+      handler: index.getContext
+    - key: findSimilar
+      handler: index.findSimilar
+    - key: getRecentChanges
+      handler: index.getRecentChanges
+    - key: getOwner
+      handler: index.getOwner
+    - key: postBrief
+      handler: index.postBrief
+    - key: panel-resolver
+      handler: resolver.handler
+
+resources:
+  - key: panel
+    path: src/frontend/index.jsx
+
+permissions:
+  scopes:
+    - read:jira-work
+    - write:jira-work
+    - read:jira-user
+
+app:
+  id: ari:cloud:ecosystem::app/8c068cf1-1d12-4d67-a95d-aaa251af7fa4
+  runtime:
+    name: nodejs22.x
