@@ -1,17 +1,25 @@
 {
   "name": "deja-bug",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "private": true,
-  "description": "Déjà Bug: incident memory Rovo agent and MCP server for Jira (Codegeist 2026)",
+  "description": "Déjà Bug: incident memory for Jira — Forge issue panel, Rovo agent and MCP server (Codegeist 2026)",
   "scripts": {
     "test": "node --test test/*.test.mjs",
-    "seed": "node scripts/seed.mjs"
+    "seed": "node scripts/seed.mjs",
+    "mcp": "node mcp/server.mjs",
+    "mcp:demo": "node mcp/server.mjs --demo",
+    "agent-demo": "node scripts/agent-demo.mjs"
   },
   "dependencies": {
     "@forge/api": "latest",
     "@forge/bridge": "latest",
     "@forge/react": "latest",
     "@forge/resolver": "latest",
-    "react": "^18.2.0"
+    "@modelcontextprotocol/sdk": "^1.32.3",
+    "react": "^18.2.0",
+    "zod": "^4.6.7"
+  },
+  "bin": {
+    "deja-bug-mcp": "mcp/server.mjs"
   }
 }
