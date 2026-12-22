@@ -13,19 +13,21 @@ Your team has fixed this before. Déjà Bug remembers how: past fixes, recent ch
 ## Category
 **Apps for Software Teams**
 
-## Bonus prizes
-- **Optional:** Best Agents (Rovo/Assignable agents) and Best app with Atlassian MCP. The app *does* include `rovo:agent`, 5 `action` modules and `rovo:mcp`, but we couldn't demo them because Rovo isn't enabled on our free sites. Tick them only if you're happy with that gamble; the "Note on the Rovo agent" section below explains it honestly.
+## Bonus prizes — tick BOTH
+- ✅ **Best Agents (Rovo/Assignable Agents)**: `rovo:agent` "Déjà Bug" with 5 `action` modules and an approval-gated write.
+- ✅ **Best App with Atlassian MCP**: `rovo:mcp` module exposing the 5 actions as tools in Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) that works in Claude, Cursor, VS Code or any MCP client. The video covers both tracks from 2:28 to 3:28 and shows the MCP server running for real at 2:39.
 - **Don't tick:** Teamwork Graph (not used) or Marketplace (not listed).
+- (Rules: one submission can win at most one category prize and one bonus prize, but entering both bonus tracks is fine.)
 
 ## Built with (tags)
-forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp
+forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-context-protocol
 
 ## Try it out (links)
-1. Installation link (for judges): see `INSTALL LINK.txt` in this zip
-2. GitHub repo: add after pushing (see HANDOFF.md)
+1. Installation link (for judges): paste the URL from `INSTALL LINK.txt`
+2. GitHub repo: https://github.com/yash4428/deja-bug
 
 ## Video
-The YouTube link to `Deja Bug demo.mp4`, uploaded as **Public**.
+The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:55), uploaded as **Public**. Use `Deja Bug FINAL (captions only).mp4` if you prefer no voice.
 
 ---
 
@@ -42,10 +44,13 @@ When an incident is open in Jira, the **Déjà Bug** issue panel answers three q
 
 In our demo, the incident "Checkout returning HTTP 500" with a "timeout acquiring connection from pool" error turns up two things in seconds. The first is a past incident where a deploy shrank the DB pool, along with the rollback that fixed it. The second is a change shipped this week that reduced the pool timeout, flagged **high risk**. That's the likely root cause, found without reading a single old ticket.
 
-The same logic is also packaged as a **Rovo agent** (`rovo:agent` with 5 `action` modules: get context, find similar incidents, recent changes, suggest owner, post triage brief) and as an **MCP server** (`rovo:mcp` exposing those 5 actions as tools). The agent only posts a brief to the issue after the user approves.
+The same logic is also packaged for both of Codegeist's AI tracks:
+- **Rovo agent** (`rovo:agent` with 5 `action` modules: get context, find similar incidents, recent changes, suggest owner, post triage brief). Say "Triage this incident" and it runs the steps, writes a brief that cites an issue key for every claim, and **only posts it to the issue after you approve**.
+- **MCP server**, in two forms: the Forge `rovo:mcp` module puts the 5 tools into any custom Rovo agent, and a standalone stdio MCP server (`mcp/server.mjs`) brings them to Claude, Cursor, VS Code or any other MCP client, against live Jira or built-in demo data. Run `npm run agent-demo` to watch a real MCP client triage the demo incident in about a second.
 
 ### How we built it
 - A **Forge** app on Node 22: a UI Kit `jira:issuePanel` with a resolver, `rovo:agent`, five `action` modules and `rovo:mcp`.
+- A standalone **MCP server** built with the official MCP TypeScript SDK. It registers the same 5 tools (read tools are annotated `readOnlyHint`) and plugs a Jira client into the same core functions: a REST client with an API token for live sites, or an in-memory Jira loaded with our seed history for demo mode.
 - It calls Jira REST API v3 (`/search/jql`, issue, comment, issueLink) **as the current user**, so results respect Jira permissions. Issue keys are validated before any call.
 - **Matching engine:**
   1. Extract keywords from the summary and description, with stopwords removed.
@@ -53,19 +58,19 @@ The same logic is also packaged as a **Rovo agent** (`rovo:agent` with 5 `action
   3. Re-rank by shared terms, shared components and whether a fix was recorded. Only issues of the same type count as incidents.
 - **Change risk:** each recent change is scored by how much it overlaps with the incident's symptom keywords.
 - No external egress and no paid LLM. The app is eligible for **Runs on Atlassian**.
-- The core logic is pure functions with 8 unit tests against a mocked Jira, including our real demo incident.
+- The core logic is pure functions. **11 tests** cover it: 8 against a mocked Jira (including our real demo incident) and 3 that drive the MCP server through a real MCP client (tool list, the full agent workflow, and rejecting bad keys before any Jira call).
 
 ### Challenges we ran into
-- **Rovo access:** we built the agent and MCP modules but couldn't enable Rovo on free plans to record them.
+- **Rovo access:** Rovo isn't enabled on our free sites, so we couldn't record the agent inside Rovo chat. To show the agent and MCP tools working anyway, we built a standalone MCP server. A real MCP client runs the agent's exact workflow against it in the video.
 - **Relevance on small data:** combined text search was too strict, and early versions counted recent tasks as "incidents". We added fallback queries, issue-type filtering and a stopword list tuned on real incident text, which made the pool-timeout change correctly rank as high risk.
 
 ### Accomplishments we're proud of
 - It finds the right root cause on real Jira data in one click.
-- One codebase serves three surfaces: issue panel, Rovo agent and MCP tools.
+- One tested core serves four surfaces: the issue panel, the Rovo agent, Rovo MCP tools, and a standalone MCP server for any AI client.
 - It respects user permissions, stores no data and is Runs on Atlassian eligible.
 
 ### What we learned
-Forge's UI Kit, resolvers, Rovo actions and the new `rovo:mcp` module. We also learned how much context already sits in closed Jira tickets.
+Forge's UI Kit, resolvers, Rovo actions, the new `rovo:mcp` module and the MCP SDK. Designing tools for an agent (small, single-purpose, validated inputs, write actions behind approval) also made the panel code simpler. We also learned how much context already sits in closed Jira tickets.
 
 ### What's next
 Bitbucket deployments as a "what changed" source, Confluence postmortems as fix sources, Teamwork Graph to find owners across teams, linking Jira Service Management customer tickets to incidents, and a Marketplace listing.
@@ -73,12 +78,17 @@ Bitbucket deployments as a "what changed" source, Confluence postmortems as fix 
 ---
 
 ## "Explain how your project meets the main technology requirement"
-Déjà Bug is built entirely on **Atlassian Forge** and integrates with **Jira**. A UI Kit `jira:issuePanel` and a Forge resolver read issues, comments, components and recently completed work through Jira REST API v3 as the signed-in user. The app also includes **Rovo** modules: a `rovo:agent` with five `action` modules (one of which writes comments, labels and issue links after the user approves) and a `rovo:mcp` server exposing those actions as tools.
+Déjà Bug is built entirely on **Atlassian Forge** and integrates with **Jira**. A UI Kit `jira:issuePanel` and a Forge resolver read issues, comments, components and recently completed work through Jira REST API v3 as the signed-in user. The app also includes **Rovo** modules: a `rovo:agent` with five `action` modules (one of which writes comments, labels and issue links after the user approves) and a `rovo:mcp` server exposing those actions as tools. A standalone MCP server in the repo makes the same tools available to any MCP client against Jira Cloud.
 
-## Note on the Rovo agent / MCP (add under the explanation if you tick the bonus prizes)
-Rovo isn't available on our free Jira sites, so the video shows the issue panel. The agent and MCP tools call the **same tested core functions** the panel uses. On a Rovo-enabled site, open Rovo chat, pick **Déjà Bug** and say "Triage this incident". To use the MCP tools, add **Deja Bug Incident Memory** under Rovo → Create agent → Tools.
+## Note on the Rovo agent / MCP (paste under the explanation)
+Rovo isn't available on our free Jira sites, so the video shows the issue panel live in Jira. For the agent and MCP tools, it shows the standalone MCP server with a real MCP client running the agent's exact workflow on our demo data. The Rovo agent, the `rovo:mcp` tools and the standalone server all call the **same tested core functions** the panel uses.
+- **Rovo agent:** on a Rovo-enabled site, open Rovo chat, pick **Déjà Bug** and say "Triage this incident", then "yes, post it".
+- **MCP in Rovo:** Rovo → Create agent → Tools → add **Deja Bug Incident Memory**.
+- **MCP anywhere:** `git clone https://github.com/yash4428/deja-bug && cd deja-bug && npm install && npm run agent-demo`, or add `node mcp/server.mjs --demo` to Claude/Cursor as an MCP server.
 
 ## Testing instructions for judges
 1. Open the installation link, choose a Jira site and install.
 2. To get demo data, create a company-managed or Kanban Jira project, then run `npm run seed` from the repo with `JIRA_SITE`, `JIRA_EMAIL`, `JIRA_TOKEN` and `JIRA_PROJECT` set (see README). It creates 12 resolved incidents with fixes, 4 recent changes and one open incident.
 3. Open the open incident, click the app icon under the title and open **Déjà Bug**.
+4. **Rovo agent (Rovo-enabled sites):** open Rovo chat → **Déjà Bug** → "Triage this incident" → "yes, post it". The brief is posted as a comment, labelled `deja-bug-triaged`, with links to the related issues.
+5. **MCP, no Jira needed:** `git clone https://github.com/yash4428/deja-bug && cd deja-bug && npm install && npm run agent-demo`. To use it from your own MCP client, see "Try the MCP server" in the README.
