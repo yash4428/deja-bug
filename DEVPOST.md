@@ -25,7 +25,7 @@ forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-conte
 2. GitHub repo: https://github.com/yash4428/deja-bug
 
 ## Video
-The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:27), uploaded as **Public**. 
+The YouTube link to `Deja Bug FINAL.mp4` (3:27), uploaded as **Public**.
 
 ---
 
