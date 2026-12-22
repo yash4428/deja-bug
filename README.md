@@ -19,11 +19,9 @@ When a new incident lands in Jira, the on-call engineer usually starts from zero
 | `jira:issuePanel` (UI Kit) | Shows similar incidents, past owners and risky recent changes right on the issue |
 | `mcp/server.mjs` (standalone) | The same 5 tools as a stdio MCP server for Claude, Cursor, VS Code or any MCP client, against live Jira (API token) or built-in demo data |
 
-## Codegeist bonus tracks
+## Codegeist bonus track: Best App with Atlassian MCP
 
-**Best Rovo Agent.** `rovo:agent` *Déjà Bug* runs a fixed triage workflow: context → similar incidents → recent changes → owner → cited brief → **asks for approval** → posts. It cites issue keys for every claim, says when evidence is weak, and never writes to Jira without a yes.
-
-**Best MCP App.** The five actions are exposed twice: inside Rovo through the Forge `rovo:mcp` module (*Deja Bug Incident Memory*), and outside Atlassian through `mcp/server.mjs`. Both call the same tested functions in `src/core.js`. Read tools carry `readOnlyHint`, issue keys are validated before any call, and the write tool only adds a comment, a label and links.
+The five actions are exposed twice: inside Rovo through the Forge `rovo:mcp` module (*Deja Bug Incident Memory*), and outside Atlassian through `mcp/server.mjs`. Both call the same tested functions in `src/core.js`. Read tools carry `readOnlyHint`, issue keys are validated before any call, and the write tool only adds a comment, a label and links.
 
 ### Try the MCP server in 30 seconds (no Jira needed)
 
