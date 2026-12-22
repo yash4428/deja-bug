@@ -15,7 +15,7 @@ Your team has fixed this before. Déjà Bug remembers how: past fixes, recent ch
 
 ## Bonus prizes — tick BOTH
 - ✅ **Best Agents (Rovo/Assignable Agents)**: `rovo:agent` "Déjà Bug" with 5 `action` modules and an approval-gated write.
-- ✅ **Best App with Atlassian MCP**: `rovo:mcp` module exposing the 5 actions as tools in Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) that works in Claude, Cursor, VS Code or any MCP client. The video covers both tracks from 2:28 to 3:28 and shows the MCP server running for real at 2:39.
+- ✅ **Best App with Atlassian MCP**: `rovo:mcp` module exposing the 5 actions as tools in Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) that works in Claude, Cursor, VS Code or any MCP client. The video covers both tracks from 1:58 (Rovo agent workflow) and shows the MCP server running for real at 2:17.
 - **Don't tick:** Teamwork Graph (not used) or Marketplace (not listed).
 - (Rules: one submission can win at most one category prize and one bonus prize, but entering both bonus tracks is fine.)
 
@@ -27,7 +27,7 @@ forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-conte
 2. GitHub repo: https://github.com/yash4428/deja-bug
 
 ## Video
-The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:55), uploaded as **Public**. Use `Deja Bug FINAL (captions only).mp4` if you prefer no voice.
+The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:23), uploaded as **Public**. Use `Deja Bug FINAL (captions only).mp4` if you prefer no voice.
 
 ---
 
