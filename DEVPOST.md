@@ -14,7 +14,7 @@ Your team has fixed this before. Déjà Bug remembers how: past fixes, recent ch
 **Apps for Software Teams**
 
 ## Bonus prize — Best App with Atlassian MCP only
-- ✅ **Best App with Atlassian MCP**: the Forge `rovo:mcp` module exposes Déjà Bug's 5 actions as tools inside Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) brings the same tools to Claude, Cursor, VS Code or any MCP client. The video shows it running for real at 2:08.
+- ✅ **Best App with Atlassian MCP**: the Forge `rovo:mcp` module exposes Déjà Bug's 5 actions as tools inside Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) brings the same tools to Claude, Cursor, VS Code or any MCP client. The video shows it running for real at 2:21.
 - **Don't tick:** Best Agents, Teamwork Graph or Marketplace.
 
 ## Built with (tags)
@@ -25,7 +25,7 @@ forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-conte
 2. GitHub repo: https://github.com/yash4428/deja-bug
 
 ## Video
-The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:15), uploaded as **Public**. 
+The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:27), uploaded as **Public**. 
 
 ---
 
