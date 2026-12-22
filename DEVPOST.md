@@ -13,11 +13,9 @@ Your team has fixed this before. Déjà Bug remembers how: past fixes, recent ch
 ## Category
 **Apps for Software Teams**
 
-## Bonus prizes — tick BOTH
-- ✅ **Best Agents (Rovo/Assignable Agents)**: `rovo:agent` "Déjà Bug" with 5 `action` modules and an approval-gated write.
-- ✅ **Best App with Atlassian MCP**: `rovo:mcp` module exposing the 5 actions as tools in Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) that works in Claude, Cursor, VS Code or any MCP client. The video covers both tracks from 1:58 (Rovo agent workflow) and shows the MCP server running for real at 2:17.
-- **Don't tick:** Teamwork Graph (not used) or Marketplace (not listed).
-- (Rules: one submission can win at most one category prize and one bonus prize, but entering both bonus tracks is fine.)
+## Bonus prize — Best App with Atlassian MCP only
+- ✅ **Best App with Atlassian MCP**: the Forge `rovo:mcp` module exposes Déjà Bug's 5 actions as tools inside Rovo, **plus** a standalone MCP server (`mcp/server.mjs`) brings the same tools to Claude, Cursor, VS Code or any MCP client. The video shows it running for real at 2:08.
+- **Don't tick:** Best Agents, Teamwork Graph or Marketplace.
 
 ## Built with (tags)
 forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-context-protocol
@@ -27,7 +25,7 @@ forge, jira, rovo, atlassian, ui-kit, javascript, node.js, jql, mcp, model-conte
 2. GitHub repo: https://github.com/yash4428/deja-bug
 
 ## Video
-The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:23), uploaded as **Public**. Use `Deja Bug FINAL (captions only).mp4` if you prefer no voice.
+The YouTube link to `Deja Bug FINAL (voiced).mp4` (3:15), uploaded as **Public**. 
 
 ---
 
@@ -81,7 +79,7 @@ Bitbucket deployments as a "what changed" source, Confluence postmortems as fix 
 Déjà Bug is built entirely on **Atlassian Forge** and integrates with **Jira**. A UI Kit `jira:issuePanel` and a Forge resolver read issues, comments, components and recently completed work through Jira REST API v3 as the signed-in user. The app also includes **Rovo** modules: a `rovo:agent` with five `action` modules (one of which writes comments, labels and issue links after the user approves) and a `rovo:mcp` server exposing those actions as tools. A standalone MCP server in the repo makes the same tools available to any MCP client against Jira Cloud.
 
 ## Note on the Rovo agent / MCP (paste under the explanation)
-Rovo isn't available on our free Jira sites, so the video shows the issue panel live in Jira. For the agent and MCP tools, it shows the standalone MCP server with a real MCP client running the agent's exact workflow on our demo data. The Rovo agent, the `rovo:mcp` tools and the standalone server all call the **same tested core functions** the panel uses.
+Rovo isn't available on our free Jira sites, so the video shows the issue panel in Jira and the standalone MCP server with a real MCP client running a full triage on our demo data. The Rovo agent, the `rovo:mcp` tools and the standalone server all call the **same tested core functions** the panel uses.
 - **Rovo agent:** on a Rovo-enabled site, open Rovo chat, pick **Déjà Bug** and say "Triage this incident", then "yes, post it".
 - **MCP in Rovo:** Rovo → Create agent → Tools → add **Deja Bug Incident Memory**.
 - **MCP anywhere:** `git clone https://github.com/yash4428/deja-bug && cd deja-bug && npm install && npm run agent-demo`, or add `node mcp/server.mjs --demo` to Claude/Cursor as an MCP server.
